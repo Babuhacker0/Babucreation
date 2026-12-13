@@ -1,0 +1,522 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SONU BIO STUDIO | 3D FUTURE</title>
+<style>
+*{box-sizing:border-box}
+:root{--cyan:#50efff;--purple:#a477ff}
+body{
+ margin:0;background:#050712;color:#fff;
+ font-family:Arial,sans-serif;overflow-x:hidden;
+}
+canvas{position:fixed;inset:0;z-index:-5}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-4;
+ background:radial-gradient(ellipse at 50% 10%,#24205a66,transparent 55%);
+ pointer-events:none;
+}
+nav{
+ position:sticky;top:0;z-index:10;
+ display:flex;justify-content:space-between;
+ align-items:center;padding:19px 6%;
+ background:#080b19dd;backdrop-filter:blur(20px);
+ border-bottom:1px solid #ffffff15;
+}
+.logo{font-size:20px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--cyan)}
+nav small{color:#9eabc8;letter-spacing:2px}
+.hero{text-align:center;padding:55px 15px 20px}
+.tag{color:var(--cyan);letter-spacing:4px;font-size:11px}
+.hero h1{
+ font-size:clamp(37px,7vw,75px);
+ line-height:1.05;margin:17px 0;
+ background:linear-gradient(100deg,#fff,#5beaff,#ae8cff);
+ color:transparent;background-clip:text;
+}
+.hero p{color:#9ca9c5;line-height:1.7}
+.globe-area{
+ height:330px;display:grid;place-items:center;
+ position:relative;perspective:900px;
+}
+.globe{
+ width:190px;height:190px;border-radius:50%;
+ position:relative;
+ background:
+ radial-gradient(circle at 28% 25%,#d6ffff 0%,#61c8ed 8%,#28528f 28%,#151b49 65%,#080a19 80%);
+ box-shadow:inset -35px -15px 45px #000a,
+ 0 0 50px #4ce5ff66,0 0 110px #655cff33;
+ animation:globeFloat 6s ease-in-out infinite;
+}
+.globe:before{
+ content:"";position:absolute;inset:-25px;
+ border:1px solid #70eaffaa;border-radius:50%;
+ transform:rotateX(72deg) rotateZ(-25deg);
+}
+.globe:after{
+ content:"";position:absolute;inset:-38px;
+ border:2px solid #a47cff99;border-radius:50%;
+ transform:rotateX(72deg) rotateZ(45deg);
+}
+.orbit{
+ position:absolute;width:300px;height:110px;
+ border:2px solid #55edff66;border-radius:50%;
+ transform:rotate(-25deg);
+ animation:orbit 12s linear infinite;
+}
+@keyframes globeFloat{
+ 50%{transform:translateY(-15px) rotateY(20deg)}
+}
+@keyframes orbit{
+ to{transform:rotate(335deg)}
+}
+.float{
+ position:absolute;padding:12px 17px;
+ border:1px solid #ffffff22;border-radius:12px;
+ background:#131a30d9;backdrop-filter:blur(15px);
+ color:#a8b8d6;font-size:11px;
+ box-shadow:0 10px 40px #0008;
+ animation:globeFloat 5s infinite;
+}
+.float b{display:block;color:var(--cyan);margin-top:5px}
+.f1{left:5%;top:55px}
+.f2{right:5%;bottom:55px;animation-delay:-2s}
+.builder{
+ max-width:1200px;margin:25px auto 80px;
+ padding:0 18px;display:grid;
+ grid-template-columns:1fr 1fr;gap:20px;
+}
+.panel{
+ background:linear-gradient(145deg,#131c32,#0b1020);
+ border:1px solid #ffffff20;border-radius:20px;
+ padding:23px;box-shadow:0 20px 60px #0008;
+}
+h2{font-size:20px;margin:0 0 7px}
+.sub{font-size:12px;color:#96a6c4;margin-bottom:20px}
+label{display:block;font-size:12px;color:#c2cce1;margin:15px 0 7px}
+input,textarea,select{
+ width:100%;padding:13px;background:#080e1e;
+ border:1px solid #34415c;border-radius:10px;
+ color:white;outline:none;font-size:14px;
+}
+textarea{height:80px;resize:vertical}
+input:focus,textarea:focus,select:focus{
+ border-color:var(--cyan);box-shadow:0 0 10px #50efff22;
+}
+button{
+ border:0;padding:14px;border-radius:10px;
+ font-weight:bold;cursor:pointer;
+}
+.download{
+ width:100%;margin-top:22px;
+ background:linear-gradient(90deg,#50efff,#a477ff);
+ color:#080b17;font-size:15px;
+}
+.download:hover{filter:brightness(1.2)}
+.preview{
+ min-height:560px;display:grid;place-items:center;
+ padding:20px;position:relative;overflow:hidden;
+ background:radial-gradient(circle,#18264b,#070a15 75%);
+ border-radius:15px;
+ perspective:1000px;
+}
+.preview:before{
+ content:"";position:absolute;width:250px;height:250px;
+ background:#7a50ff33;filter:blur(70px);
+}
+.bio-card{
+ position:relative;width:100%;max-width:330px;
+ padding:30px 22px;text-align:center;
+ background:linear-gradient(145deg,#1b2947dd,#080d1c);
+ border:1px solid #70eaff66;border-radius:23px;
+ box-shadow:0 0 35px #55edff22,0 25px 70px #000b;
+ transform:rotateY(-7deg) rotateX(3deg);
+ transition:.4s;
+}
+.bio-card:hover{transform:rotateY(0) rotateX(0) translateY(-5px)}
+.avatar{
+ width:105px;height:105px;object-fit:cover;
+ border-radius:50%;border:3px solid var(--cyan);
+ box-shadow:0 0 25px #50efff77;
+}
+.initial{
+ width:105px;height:105px;margin:auto;
+ display:grid;place-items:center;border-radius:50%;
+ background:linear-gradient(135deg,#50efff,#a477ff);
+ color:#080b17;font-size:35px;font-weight:bold;
+}
+.bio-card h2{font-size:27px;margin:16px 0 4px}
+.handle{color:var(--cyan);font-size:13px}
+.bio{white-space:pre-line;color:#b5c4de;line-height:1.7;font-size:13px;margin:18px 0}
+.socials{display:grid;gap:10px}
+.socials a{
+ display:block;text-decoration:none;color:#fff;
+ padding:12px;background:#ffffff0d;
+ border:1px solid #ffffff24;border-radius:10px;
+ font-size:13px;transition:.3s;
+}
+.socials a:hover{
+ border-color:var(--cyan);box-shadow:0 0 15px #50efff44;
+}
+.credit{font-size:9px;letter-spacing:2px;color:#7787a8;margin-top:23px}
+footer{text-align:center;padding:30px;color:#7887a5;font-size:12px}
+@media(max-width:800px){
+ .builder{grid-template-columns:1fr}
+ .preview{min-height:510px}
+ .f1{left:1%}.f2{right:1%}
+}
+@media(max-width:450px){
+ nav small{font-size:9px}
+ .panel{padding:17px}
+ .globe-area{height:280px}
+}
+</style>
+<style>
+/* Styles for the starter page. They only apply to its own classes. */
+.hello-page {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f5f2ed;
+  color: #1b1817;
+}
+
+.hello-card {
+  max-width: 28rem;
+  margin: 1.5rem;
+  padding: 2rem;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.hello-card h1 {
+  margin-top: 0;
+  color: #c2560c;
+}
+
+.hello-card button {
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 8px;
+  background: #fe9615;
+  color: #1b1817;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<nav>
+ <div class="logo">SONU <span>BIO STUDIO</span></div>
+ <small>BY RAJA · 3D EDITION</small>
+</nav>
+
+<section class="hero">
+ <div class="tag">✦ NEXT GENERATION BIO BUILDER ✦</div>
+ <h1>CREATE YOUR<br> DIGITAL UNIVERSE</h1>
+ <p>Build a futuristic personal website.<br>
+ Design it. Preview it. Download it. Own it.</p>
+</section>
+
+<div class="globe-area">
+ <div class="orbit"></div>
+ <div class="globe"></div>
+ <div class="float f1">✦ YOUR IDENTITY<b>YOUR WORLD</b></div>
+ <div class="float f2">⚡ PERSONAL PAGE<b>READY TO SHARE</b></div>
+</div>
+
+<main class="builder">
+
+<section class="panel">
+ <div class="tag">01 / CUSTOMIZE</div>
+ <h2>Build Your Bio</h2>
+ <p class="sub">Enter your details to create your own 3D profile.</p>
+
+ <label>FULL NAME</label>
+ <input id="name" placeholder="Your name">
+
+ <label>USERNAME</label>
+ <input id="username" placeholder="@yourusername">
+
+ <label>YOUR BIO</label>
+ <textarea id="bio" placeholder="Write about yourself..."></textarea>
+
+ <label>PROFILE PHOTO</label>
+ <input id="photo" type="file" accept="image/*">
+
+ <label>INSTAGRAM LINK</label>
+ <input id="instagram" placeholder="https://instagram.com/username">
+
+ <label>YOUTUBE LINK</label>
+ <input id="youtube" placeholder="https://youtube.com/@username">
+
+ <label>WHATSAPP NUMBER</label>
+ <input id="whatsapp" placeholder="919876543210">
+
+ <label>YOUR WEBSITE</label>
+ <input id="website" placeholder="https://example.com">
+
+ <label>DESIGN STYLE</label>
+ <select id="theme">
+  <option value="cyan">Cyber Cyan</option>
+  <option value="purple">Galaxy Purple</option>
+  <option value="red">Red Matrix</option>
+ </select>
+
+ <button class="download" onclick="downloadWebsite()">
+  DOWNLOAD 3D WEBSITE ↓
+ </button>
+ <p class="sub">One HTML file · Mobile responsive · No coding needed</p>
+</section>
+
+<section class="panel">
+ <div class="tag">02 / LIVE PREVIEW</div>
+ <h2>Your Digital Identity</h2>
+ <p class="sub">Your design updates automatically.</p>
+
+ <div class="preview">
+  <div class="bio-card" id="card">
+   <div class="initial" id="avatar">YOU</div>
+   <h2 id="pname">Your Name</h2>
+   <div class="handle" id="phandle">@username</div>
+   <p class="bio" id="pbio">Your bio appears here.</p>
+   <div class="socials" id="plinks"></div>
+   <div class="credit">POWERED BY SONU BIO STUDIO</div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ SONU BIO STUDIO © 2026 · CREATED BY RAJA
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let photoData="";
+
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+function validURL(s){
+ try{
+  let u=new URL(s);
+  return ["https:","http:"].includes(u.protocol)?u.href:"";
+ }catch(e){return ""}
+}
+function getLinks(){
+ let list=[];
+ let i=validURL($("instagram").value);
+ let y=validURL($("youtube").value);
+ let w=$("whatsapp").value.replace(/\D/g,"");
+ let s=validURL($("website").value);
+
+ if(i)list.push(["Instagram",i]);
+ if(y)list.push(["YouTube",y]);
+ if(w.length>=8 && w.length<=15)
+  list.push(["WhatsApp","https://wa.me/"+w]);
+ if(s)list.push(["My Website",s]);
+ return list;
+}
+function update(){
+ let name=$("name").value.trim();
+ let user=$("username").value.trim().replace(/^@/,"");
+ $("pname").textContent=name||"Your Name";
+ $("phandle").textContent="@"+(user||"username");
+ $("pbio").textContent=$("bio").value||"Your bio appears here.";
+
+ let avatar=$("avatar");
+ if(photoData){
+  avatar.outerHTML='<img class="avatar" id="avatar" src="'+photoData+'" alt="Profile">';
+ }else{
+  avatar.outerHTML='<div class="initial" id="avatar">'+
+  esc(name?name.split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase():"YOU")+'</div>';
+ }
+ $("plinks").innerHTML=getLinks().map(x=>
+ '<a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+' ↗</a>'
+ ).join("");
+
+ let color={
+ cyan:"#50efff",purple:"#b48aff",red:"#ff617c"
+ }[$("theme").value];
+ $("card").style.borderColor=color;
+ $("card").style.setProperty("--cyan",color);
+}
+
+["name","username","bio","instagram","youtube","whatsapp","website","theme"]
+.forEach(id=>$(id).addEventListener("input",update));
+
+$("photo").addEventListener("change",e=>{
+ let f=e.target.files[0];
+ if(!f)return;
+ if(f.size>3*1024*1024){
+  alert("Photo must be under 3 MB.");e.target.value="";return;
+ }
+ let r=new FileReader();
+ r.onload=()=>{photoData=r.result;update()};
+ r.readAsDataURL(f);
+});
+
+function downloadWebsite(){
+ let name=$("name").value.trim();
+ let user=$("username").value.trim().replace(/^@/,"");
+ let bio=$("bio").value;
+ let theme=$("theme").value;
+
+ if(name.length<2){alert("Enter your name.");return}
+ if(!/^[a-zA-Z0-9_-]{3,20}$/.test(user)){
+  alert("Username must be 3-20 letters, numbers, _ or -.");return;
+ }
+
+ let color={
+ cyan:"#50efff",purple:"#b48aff",red:"#ff617c"
+ }[theme];
+
+ let avatar=photoData?
+ '<img class="avatar" src="'+photoData+'" alt="Profile photo">':
+ '<div class="initial">'+esc(name.split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase())+'</div>';
+
+ let links=getLinks().map(x=>
+ '<a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+' ↗</a>'
+ ).join("\n");
+
+ // Standalone generated website
+ let output=`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(name)} | Personal Universe</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:20px;
+ display:grid;place-items:center;overflow:hidden;
+ background:radial-gradient(circle at 50% 20%,#202354,#060814 70%);
+ color:white;font-family:Arial,sans-serif;
+}
+.stars{position:fixed;inset:0;pointer-events:none;
+ background-image:radial-gradient(#fff8 1px,transparent 1px);
+ background-size:37px 37px;opacity:.3;animation:move 30s linear infinite}
+@keyframes move{to{transform:translateY(37px)}}
+.scene{position:fixed;width:360px;height:360px;top:50%;left:50%;
+ transform:translate(-50%,-50%);pointer-events:none}
+.globe{position:absolute;inset:75px;border-radius:50%;
+ background:radial-gradient(circle at 30% 25%,#cfffff,#3989bd 25%,#25205a 65%,#070b19 85%);
+ box-shadow:inset -30px -20px 40px #000,0 0 70px ${color}66;
+ animation:float 6s infinite ease-in-out}
+.ring{position:absolute;inset:45px;border:1px solid ${color}99;
+ border-radius:50%;transform:rotateX(70deg) rotateZ(-20deg);
+ animation:spin 15s linear infinite}
+@keyframes spin{to{transform:rotateX(70deg) rotateZ(340deg)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+.card{
+ position:relative;width:min(100%,390px);padding:35px 25px;
+ text-align:center;border-radius:24px;
+ background:linear-gradient(145deg,#17223bdc,#080d1deF);
+ border:1px solid ${color}99;
+ box-shadow:0 0 45px ${color}35,0 25px 70px #000b;
+ backdrop-filter:blur(20px);animation:appear 1s ease both;
+}
+@keyframes appear{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:none}}
+.avatar,.initial{
+ width:110px;height:110px;border-radius:50%;
+ object-fit:cover;border:3px solid ${color};
+ box-shadow:0 0 25px ${color}77;margin:auto;
+}
+.initial{display:grid;place-items:center;font-size:34px;font-weight:bold;
+ color:#080b14;background:linear-gradient(135deg,${color},#a477ff)}
+h1{font-size:29px;margin:18px 0 5px}
+.handle{color:${color};font-size:13px}
+.bio{white-space:pre-line;color:#bdc9df;line-height:1.8;margin:20px 0}
+.links{display:grid;gap:10px}
+.links a{
+ color:white;text-decoration:none;padding:13px;
+ background:#ffffff0c;border:1px solid #ffffff28;
+ border-radius:11px;transition:.25s
+}
+.links a:hover{border-color:${color};box-shadow:0 0 18px ${color}44;transform:translateY(-2px)}
+.foot{font-size:9px;color:#8593ae;letter-spacing:2px;margin-top:25px}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="scene"><div class="ring"></div><div class="globe"></div></div>
+<main class="card">
+${avatar}
+<h1>${esc(name)}</h1>
+<div class="handle">@${esc(user)}</div>
+<p class="bio">${esc(bio||"Welcome to my digital universe.")}</p>
+<div class="links">${links}</div>
+<div class="foot">MY DIGITAL UNIVERSE</div>
+</main>
+</body>
+</html>`;
+
+ let blob=new Blob([output],{type:"text/html;charset=utf-8"});
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement("a");
+ a.href=url;a.download=user+"-3d-bio.html";
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),3000);
+ alert("Your 3D Bio Website is downloaded!");
+}
+
+update();
+
+// Animated starfield
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+let stars=[];
+function resize(){
+ canvas.width=innerWidth;canvas.height=innerHeight;
+ stars=Array.from({length:110},()=>({
+ x:Math.random()*innerWidth,
+ y:Math.random()*innerHeight,
+ r:Math.random()*1.5
+ }));
+}
+function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ stars.forEach(s=>{
+  ctx.fillStyle="#b9f7ff";
+  ctx.globalAlpha=Math.random()*.7;
+  ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+ });
+ ctx.globalAlpha=1;
+ requestAnimationFrame(draw);
+}
+resize();draw();
+addEventListener("resize",resize);
+</script>
+<script>
+// Script for the starter page. It does nothing if the button isn't there.
+const button = document.getElementById('greet');
+const message = document.getElementById('message');
+let clicks = 0;
+
+if (button && message) {
+  button.addEventListener('click', () => {
+    clicks += 1;
+    message.textContent = `Hello! You clicked ${clicks} time${clicks === 1 ? '' : 's'}.`;
+    console.log('Button clicked', clicks);
+  });
+}
+
+</script>
+</body>
+</html>
